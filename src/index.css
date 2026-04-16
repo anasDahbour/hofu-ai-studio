@@ -1,0 +1,288 @@
+/* ═══════════════════════════════════════════════════════ */
+/* HoFu AI Photo Pro - Global Styles (Complete 2026)     */
+/* ═══════════════════════════════════════════════════════ */
+
+/* ─── Design Tokens ─── */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #8b5cf6;
+}
+
+/* ─── Base ─── */
+body { 
+    font-family: 'Cairo', sans-serif; 
+    background: linear-gradient(135deg, #f0f4fd 0%, #e1e8f6 100%);
+    margin: 0; padding: 0; overscroll-behavior-y: none;
+    min-height: 100vh; display: flex; flex-direction: column;
+    overflow: hidden; 
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 8px; height: 8px;}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f0f4fd;}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*                 SPLASH SCREEN (2026 Edition)           */
+/* ═══════════════════════════════════════════════════════ */
+
+#splash-screen {
+    position: fixed; inset: 0; background: #0f172a; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.ai-core-container {
+    position: relative; width: 180px; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.ai-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 3px solid transparent; border-top-color: #3b82f6; border-bottom-color: #8b5cf6;
+    animation: spin-ring 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.ai-ring-inner {
+    position: absolute; inset: 15px; border-radius: 50%;
+    border: 3px solid transparent; border-left-color: #06b6d4; border-right-color: #ec4899;
+    animation: spin-ring-reverse 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.splash-logo {
+    width: 110px; height: 110px; background: white; border-radius: 25px;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 10;
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); animation: pulse-glow 2s infinite alternate;
+}
+
+.splash-text {
+    font-size: 3.5rem; font-weight: 900; color: white; letter-spacing: 3px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    background: linear-gradient(to right, #60a5fa, #c084fc, #60a5fa);
+    background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+.splash-dev {
+    position: absolute; bottom: 50px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+
+/* ─── Glitch Effect for Developer Name ─── */
+.glitch-wrapper { position: relative; font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #60a5fa; }
+.glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.glitch-text::before { left: 2px; text-shadow: -1px 0 #ec4899; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim 3s infinite linear alternate-reverse; }
+.glitch-text::after { left: -2px; text-shadow: -1px 0 #06b6d4; animation: glitch-anim2 2.5s infinite linear alternate-reverse; }
+
+.ai-circuit { 
+    position: absolute; inset: 0; opacity: 0.6; z-index: -1; animation: bg-pan 20s linear infinite;
+    background-image: radial-gradient(circle at 50% 50%, transparent 20%, #0f172a 80%), 
+    url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z" fill="%231e293b" fill-opacity="0.5" fill-rule="evenodd"/></svg>'); 
+}
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*              SPLASH SCREEN ANIMATIONS                  */
+/* ═══════════════════════════════════════════════════════ */
+
+@keyframes spin-ring { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes spin-ring-reverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+@keyframes pulse-glow { 
+    0% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.4); transform: scale(0.98); } 
+    100% { box-shadow: 0 0 60px rgba(139, 92, 246, 0.9); transform: scale(1.02); } 
+}
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes bg-pan { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+@keyframes glitch-anim { 
+    0% { clip: rect(10px, 9999px, 81px, 0); } 20% { clip: rect(74px, 9999px, 52px, 0); } 
+    40% { clip: rect(4px, 9999px, 96px, 0); } 60% { clip: rect(32px, 9999px, 14px, 0); } 
+    80% { clip: rect(81px, 9999px, 5px, 0); } 100% { clip: rect(43px, 9999px, 45px, 0); } 
+}
+@keyframes glitch-anim2 { 
+    0% { clip: rect(65px, 9999px, 100px, 0); } 20% { clip: rect(14px, 9999px, 75px, 0); } 
+    40% { clip: rect(85px, 9999px, 23px, 0); } 60% { clip: rect(22px, 9999px, 66px, 0); } 
+    80% { clip: rect(9px, 9999px, 44px, 0); } 100% { clip: rect(54px, 9999px, 11px, 0); } 
+}
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*                 GLASSMORPHISM                          */
+/* ═══════════════════════════════════════════════════════ */
+
+.glass { 
+    background: var(--glass-bg); 
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); 
+    border: 1px solid var(--glass-border); 
+    box-shadow: var(--glass-shadow); 
+}
+
+.glass-btn { 
+    background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); 
+    border: 1px solid rgba(255,255,255,0.9); 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: all 0.2s; 
+}
+.glass-btn:hover:not(:disabled) { background: #ffffff; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+.glass-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*                    LAYOUT                              */
+/* ═══════════════════════════════════════════════════════ */
+
+main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+
+/* ─── Sidebar ─── */
+.sidebar {
+    width: 100px; min-width: 100px; display: flex; flex-direction: column; align-items: center;
+    padding: 1rem 0; gap: 0.5rem; z-index: 40; border-left: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.85); overflow-y: auto; overflow-x: hidden;
+}
+
+.tool-tab {
+    width: 85px; padding: 10px 4px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: #64748b; transition: all 0.2s; border: 1px solid transparent; cursor: pointer;
+}
+.tool-tab:hover { background: white; color: var(--primary); border-color: rgba(37,99,235,0.1); }
+.tool-tab.active {
+    background: white; color: var(--primary); font-weight: 800;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.12); border: 1px solid rgba(37, 99, 235, 0.2);
+}
+.tool-label { font-size: 10px; font-weight: 700; text-align: center; line-height: 1.2; }
+
+/* ─── Context Panel ─── */
+.context-panel { 
+    width: 320px; min-width: 320px; height: 100%; border-left: 1px solid var(--glass-border); 
+    padding: 1.5rem; overflow-y: auto; background: rgba(255,255,255,0.95); z-index: 39;
+}
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*              WORKSPACE & ZOOM                          */
+/* ═══════════════════════════════════════════════════════ */
+
+.workspace-outer {
+    flex-grow: 1; position: relative; display: flex; flex-direction: column;
+    background-color: #e2e8f0;
+    box-shadow: inset 0 2px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.workspace-inner {
+    flex-grow: 1; overflow: auto; display: flex; padding: 3rem;
+    align-items: flex-start; justify-content: flex-start;
+}
+
+#zoom-container {
+    margin: auto; position: relative;
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), height 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#canvas-wrapper { 
+    position: absolute; top: 0; left: 0;
+    transform-origin: top left;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3); 
+    background-color: transparent; 
+    /* Photoshop-like Checkerboard for transparency */
+    background-image: repeating-linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%, #ccc), repeating-linear-gradient(45deg, #ccc 25%, #fff 25%, #fff 75%, #ccc 75%, #ccc);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+canvas { display: block; touch-action: none; width: 100%; height: 100%; border-radius: 2px; }
+
+#overlay-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 2px; }
+.interact-mode #overlay-layer { pointer-events: auto; }
+.interact-mode canvas { pointer-events: none; }
+
+.zoom-controls {
+    position: absolute; bottom: 20px; right: 20px; z-index: 50;
+    display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 12px;
+}
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*           DRAGGABLE ITEMS & HANDLES                    */
+/* ═══════════════════════════════════════════════════════ */
+
+.overlay-item { 
+    position: absolute; pointer-events: auto; min-width: 30px; min-height: 30px; 
+    border: 2px solid transparent; box-sizing: border-box; transform-origin: center; padding: 5px; 
+}
+.overlay-item.active { border-color: var(--primary); z-index: 999 !important; box-shadow: 0 0 0 2px rgba(255,255,255,0.5); }
+.overlay-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
+.overlay-item[data-type="text"] { padding: 10px; white-space: pre-wrap; word-break: break-word; outline: none; line-height: 1.4; width: max-content; min-width: 100px; }
+.overlay-item[data-type="shape"] { padding: 0; }
+
+/* ─── Shape CSS ─── */
+.shape-rect { width: 100%; height: 100%; }
+.shape-circle { width: 100%; height: 100%; border-radius: 50%; }
+.shape-triangle { width: 100%; height: 100%; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+.shape-star { width: 100%; height: 100%; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* ─── Resize Handles ─── */
+.resize-handle { 
+    position: absolute; width: 14px; height: 14px; background: white; 
+    border: 2px solid var(--primary); border-radius: 50%; display: none; z-index: 1000; 
+}
+.overlay-item.active .resize-handle { display: block; }
+.resize-handle.tl { top: -7px; left: -7px; cursor: nwse-resize; }
+.resize-handle.tr { top: -7px; right: -7px; cursor: nesw-resize; }
+.resize-handle.bl { bottom: -7px; left: -7px; cursor: nesw-resize; }
+.resize-handle.br { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+/* ─── Rotate Handle ─── */
+.rotate-handle {
+    position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 22px; background: white; color: var(--primary); border-radius: 50%;
+    display: none; align-items: center; justify-content: center; cursor: grab; z-index: 1001;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3); border: 2px solid var(--primary);
+}
+.overlay-item.active .rotate-handle { display: flex; }
+.rotate-handle:active { cursor: grabbing; }
+
+/* ─── Move Handle (Canva-style for Text dragging) ─── */
+.move-handle { 
+    position: absolute; top: -12px; left: -12px;
+    width: 24px; height: 24px; background: var(--primary); color: white; border-radius: 50%; 
+    display: none; align-items: center; justify-content: center; cursor: move; z-index: 1001; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3); border: 2px solid white;
+}
+.overlay-item.active .move-handle { display: flex; }
+
+/* ─── Item Controls Toolbar ─── */
+.item-controls {
+    position: absolute; top: -55px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: none; gap: 4px; padding: 6px; z-index: 1000; 
+    border: 1px solid rgba(255,255,255,0.5); white-space: nowrap;
+}
+.overlay-item.active .item-controls { display: flex; }
+
+.control-btn { padding: 6px; border-radius: 6px; cursor: pointer; color: #4b5563; transition: 0.2s; }
+.control-btn:hover { background: #f1f5f9; color: var(--primary); }
+.control-btn.delete { color: #ef4444; }
+.control-btn.delete:hover { background: #fee2e2; }
+
+
+/* ═══════════════════════════════════════════════════════ */
+/*             UTILITY ANIMATIONS                         */
+/* ═══════════════════════════════════════════════════════ */
+
+.loader-spinner { 
+    border: 4px solid rgba(255, 255, 255, 0.3); border-top: 4px solid var(--primary); 
+    border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; 
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.ai-pulse { animation: aiPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes aiPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .8; transform: scale(1.1); } }

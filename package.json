@@ -1,0 +1,31 @@
+{
+  "name": "hofu-ai-photo-pro",
+  "version": "2.0.0",
+  "description": "HoFu AI - محرر الصور المتقدم بالذكاء الاصطناعي",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently \"node server.js\" \"vite\"",
+    "dev:frontend": "vite",
+    "dev:server": "node server.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "node-fetch": "^3.3.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "keywords": ["ai", "photo-editor", "gemini", "imagen"],
+  "author": "Anas Dahbour",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.8"
+  }
+}

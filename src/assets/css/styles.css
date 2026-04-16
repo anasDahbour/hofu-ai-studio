@@ -1,0 +1,100 @@
+/* --------------------------------------
+   HoFu Studio Pinnacle - Theme Engine 2026
+   -------------------------------------- */
+:root {
+    /* UI Light Theme */
+    --ui-bg: #f8fafc;
+    --ui-sidebar: #ffffff;
+    --ui-text: #1e293b;
+    --ui-border: #e2e8f0;
+    --ui-glass: rgba(255, 255, 255, 0.95);
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --accent: #8b5cf6;
+    --workspace-bg: #f1f5f9;
+}
+
+[data-theme='dark'] {
+    /* UI Dark Theme */
+    --ui-bg: #0f172a;
+    --ui-sidebar: #1e293b;
+    --ui-text: #f1f5f9;
+    --ui-border: #334155;
+    --ui-glass: rgba(30, 41, 59, 0.95);
+    --primary: #60a5fa;
+    --primary-light: rgba(96, 165, 250, 0.1);
+    --accent: #a78bfa;
+    --workspace-bg: #020617;
+}
+
+body { 
+    font-family: 'Inter', system-ui, sans-serif; 
+    background-color: var(--ui-bg);
+    color: var(--ui-text);
+    margin: 0; padding: 0; 
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+}
+
+/* Glassmorphism Re-Engineered */
+.glass { 
+    background: var(--ui-glass); 
+    backdrop-filter: blur(24px); 
+    border: 1px solid var(--ui-border); 
+}
+
+/* Sidebar & Panels */
+.sidebar-panel {
+    background: var(--ui-sidebar);
+    border-right: 1px solid var(--ui-border);
+}
+
+.workspace-container {
+    background-color: var(--workspace-bg);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--ui-border); border-radius: 10px; }
+
+/* Custom hidden scrollbar but functional */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.custom-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--ui-border);
+    border-radius: 8px;
+}
+
+/* Transitions */
+.theme-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button UI */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Overrides for Fabric Canvas container */
+.fabric-canvas-container {
+    background: white;
+    border-radius: 0px;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] .fabric-canvas-container {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Splash Screen stays dark for dramatic effect */
+#splash-screen {
+    background: #0f172a !important;
+}
